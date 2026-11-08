@@ -1,4 +1,11 @@
 import React from "react";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({
+	title: "Privacy Policy",
+	description: "How Infinite Ants' mobile apps collect, use and protect your information.",
+	path: "/privacy-policy",
+});
 
 const PrivacyPolicy = () => {
 	return (

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anek_Devanagari, Anek_Latin, Big_Shoulders } from "next/font/google";
 import { TransitionProvider } from "@/components/Transition";
 import { site } from "@/data/site";
+import { JsonLd, personLd } from "@/lib/seo";
 import "./globals.css";
 
 const bigShoulders = Big_Shoulders({ variable: "--font-big-shoulders", subsets: ["latin"], weight: ["700", "900"] });
@@ -15,8 +16,11 @@ export const metadata: Metadata = {
 	description: site.description,
 	authors: [{ name: site.name, url: site.url }],
 	openGraph: { type: "website", siteName: site.name, url: site.url, title: `${site.name}: Flutter & AI engineer`, description: site.description },
-	twitter: { card: "summary_large_image", creator: "@_aanant" },
-	alternates: { canonical: "/" },
+	twitter: { card: "summary_large_image" },
+	alternates: {
+		canonical: "/",
+		types: { "application/rss+xml": [{ url: "/rss.xml", title: `${site.name}: Writing` }] },
+	},
 };
 
 export const viewport: Viewport = { themeColor: "#c8211b" };
@@ -30,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 			<head>
 				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed boot snippet, no user input */}
 				<script dangerouslySetInnerHTML={{ __html: revealBoot }} />
+				<JsonLd data={personLd()} />
 			</head>
 			<body className="min-h-dvh bg-paper text-ink">
 				<a

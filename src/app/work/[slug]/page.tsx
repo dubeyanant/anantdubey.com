@@ -9,7 +9,8 @@ import { Arrowed, inkClass } from "@/components/Stamp";
 import { TransitionLink } from "@/components/Transition";
 import { FnoVignette, VoiceVignette } from "@/components/Vignettes";
 import { VoiceDemo } from "@/components/VoiceDemo";
-import { caseStudies } from "@/data/site";
+import { caseStudies, site } from "@/data/site";
+import { JsonLd, pageMeta, personId } from "@/lib/seo";
 
 export function generateStaticParams() {
 	return caseStudies.map((c) => ({ slug: c.slug }));
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
 	const { slug } = await params;
 	const c = caseStudies.find((x) => x.slug === slug);
-	return c ? { title: c.title, description: c.summary, alternates: { canonical: `/work/${slug}` } } : {};
+	return c ? pageMeta({ title: c.title, description: c.summary, path: `/work/${slug}` }) : {};
 }
 
 export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
@@ -30,6 +31,17 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
 	return (
 		<>
+			<JsonLd
+				data={{
+					"@context": "https://schema.org",
+					"@type": "CreativeWork",
+					name: c.title,
+					description: c.summary,
+					url: `${site.url}/work/${slug}`,
+					keywords: c.stack.join(", "),
+					creator: { "@id": personId },
+				}}
+			/>
 			<PaperHeader />
 			<main id="main" className="mx-auto max-w-6xl px-5 pt-12 pb-24 sm:px-10 sm:pt-16">
 				<Link href="/#work" className="inline-flex items-center gap-2 py-2 text-sm font-bold">

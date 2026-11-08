@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PaperHeader, PostBox } from "@/components/Chrome";
 import { formatDate, list } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
 	title: "Writing",
 	description: "Technical writing by Anant Dubey on Flutter, Android, Git and building MVPs.",
-	alternates: { canonical: "/writing" },
-};
+	path: "/writing",
+});
 
 export default function WritingIndex() {
 	const posts = list("writing");

@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { hasHindi, pieceHref } from "@/components/AfterHours";
 import { PaperHeader, PostBox } from "@/components/Chrome";
 import { Mask } from "@/components/Mask";
 import { type Kind, list } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
 	title: "After hours",
-	description: "Personal writing by Anant Dubey.",
-	alternates: { canonical: "/after-hours" },
-};
+	description: "Personal writing by Anant Dubey: logs, short stories and verses in English and Hindi.",
+	path: "/after-hours",
+});
 
 // A contents page, kept quiet on purpose: titles only, and the pieces open when someone chooses one.
 const shelves: { kind: Kind; title: string }[] = [
