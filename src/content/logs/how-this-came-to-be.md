@@ -35,7 +35,7 @@ Okay then, true to my promise, I’ll keep this blog short and casual. This was 
 
 ---
 I'll leave some links for you to explore:
-- [Verses](/verses) written by me
-- A few [stories](/tales) over the years
+- [Verses](/after-hours#verses) written by me
+- A few [stories](/after-hours#tales) over the years
 
 **Byee**✨

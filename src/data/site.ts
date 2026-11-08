@@ -17,7 +17,6 @@ export const site = {
 	social: {
 		github: "https://github.com/dubeyanant",
 		linkedin: "https://www.linkedin.com/in/anantdubey/",
-		x: "https://x.com/_aanant",
 		playStore: "https://play.google.com/store/apps/dev?id=5300715465790168807",
 	},
 } as const;
@@ -89,11 +88,11 @@ export const sheet: SheetStamp[] = [
 	},
 	{
 		slug: "beta",
-		href: "/work/chitt",
+		href: "/work/coach",
 		ink: "emerald",
 		issue: "Play Store · Beta",
 		year: "2026",
-		denomination: "Chitt + Coach",
+		denomination: "Coach + Chitt",
 		caption: "Two more of my apps, in beta on Google Play",
 	},
 ];
@@ -223,71 +222,6 @@ export const caseStudies: CaseStudy[] = [
 		],
 	},
 	{
-		slug: "chitt",
-		title: "Chitt",
-		ink: "plum",
-		denomination: "Beta",
-		year: "2026",
-		role: "Designed and built solo · In closed testing on Google Play",
-		stack: ["Flutter", "Riverpod", "Drift/SQLite", "English · हिन्दी · मराठी"],
-		summary: "A private journal for the moments that hit you during the day.",
-		links: [{ label: "Join the beta", href: "/chitt" }],
-		shots: [
-			{ src: "/work/chitt/today.webp", alt: "Chitt's today screen: a writing prompt that asks what the light looks like, above the day's earlier chits.", width: 540, height: 1129 },
-			{ src: "/work/chitt/voice.webp", alt: "A day's thread in Chitt, with a voice note kept as a recording between written chits.", width: 540, height: 1129 },
-			{ src: "/work/chitt/hindi.webp", alt: "The same today screen in Hindi.", width: 540, height: 1129 },
-			{ src: "/work/chitt/past.webp", alt: "The past view: a month calendar with 33 chits over 25 days, and yesterday's entries below.", width: 540, height: 1129 },
-			{ src: "/work/chitt/philosophy.webp", alt: "The sheet that explains the app: चित्त is your consciousness.", width: 540, height: 1129 },
-		],
-		sections: [
-			{
-				heading: "Why I built it",
-				body: [
-					"I wanted a journal that takes a few words whenever something hits, at any time of day.",
-				],
-			},
-			{
-				heading: "What I believe",
-				body: [
-					"You write when something hits you, in a few words, and get on with your day. No streaks, no scores.",
-					"चित्त is Sanskrit for consciousness. A chit is a slip of paper you scribble on and keep.",
-				],
-			},
-			{
-				heading: "What it does",
-				body: [
-					"Write a few words, record a voice note or add a photo. Each chit is stamped with the time and the weather.",
-					"Today shows your day as a thread, with the past week dimmed behind it. Find searches by people, topics, places and weather, on an offline map.",
-					"In English, Hindi and Marathi.",
-				],
-			},
-			{
-				heading: "The details",
-				body: [
-					"The prompt changes with the hour and the weather: what does the light look like?",
-					"It asks for no permissions until after your first save.",
-					"The time on a chit is set when you save and never changes.",
-					"Voice notes are never transcribed.",
-					"It's dark because most journaling happens at night. Thin rules and one red accent make it feel like paper.",
-					"Hindi and English share one baseline. I wrote the Hindi and Marathi copy myself.",
-					"A delete button is never the bright one.",
-				],
-			},
-			{
-				heading: "How it's built",
-				body: [
-					"Flutter, Riverpod and a local SQLite database.",
-					"What you write never leaves the phone. Analytics only accept counts. A test fails if text gets in.",
-					"Over 1,400 unit tests and about 200 written design decisions. With 2,000 chits it opens in under a second.",
-				],
-			},
-			{
-				heading: "Where it is now",
-				body: ["Version 1.4 is in closed testing on Google Play."],
-			},
-		],
-	},
-	{
 		slug: "coach",
 		title: "Coach",
 		ink: "emerald",
@@ -356,6 +290,71 @@ export const caseStudies: CaseStudy[] = [
 			{
 				heading: "Where it is now",
 				body: ["In closed testing on Google Play. Anyone with an Android phone can join the beta."],
+			},
+		],
+	},
+	{
+		slug: "chitt",
+		title: "Chitt",
+		ink: "plum",
+		denomination: "Beta",
+		year: "2026",
+		role: "Designed and built solo · In closed testing on Google Play",
+		stack: ["Flutter", "Riverpod", "Drift/SQLite", "English · हिन्दी · मराठी"],
+		summary: "A private journal for the moments that hit you during the day.",
+		links: [{ label: "Join the beta", href: "/chitt" }],
+		shots: [
+			{ src: "/work/chitt/today.webp", alt: "Chitt's today screen: a writing prompt that asks what the light looks like, above the day's earlier chits.", width: 540, height: 1129 },
+			{ src: "/work/chitt/voice.webp", alt: "A day's thread in Chitt, with a voice note kept as a recording between written chits.", width: 540, height: 1129 },
+			{ src: "/work/chitt/hindi.webp", alt: "The same today screen in Hindi.", width: 540, height: 1129 },
+			{ src: "/work/chitt/past.webp", alt: "The past view: a month calendar with 33 chits over 25 days, and yesterday's entries below.", width: 540, height: 1129 },
+			{ src: "/work/chitt/philosophy.webp", alt: "The sheet that explains the app: चित्त is your consciousness.", width: 540, height: 1129 },
+		],
+		sections: [
+			{
+				heading: "Why I built it",
+				body: [
+					"I wanted a journal that takes a few words whenever something hits, at any time of day.",
+				],
+			},
+			{
+				heading: "What I believe",
+				body: [
+					"You write when something hits you, in a few words, and get on with your day. No streaks, no scores.",
+					"चित्त is Sanskrit for consciousness. A chit is a slip of paper you scribble on and keep.",
+				],
+			},
+			{
+				heading: "What it does",
+				body: [
+					"Write a few words, record a voice note or add a photo. Each chit is stamped with the time and the weather.",
+					"Today shows your day as a thread, with the past week dimmed behind it. Find searches by people, topics, places and weather, on an offline map.",
+					"In English, Hindi and Marathi.",
+				],
+			},
+			{
+				heading: "The details",
+				body: [
+					"The prompt changes with the hour and the weather: what does the light look like?",
+					"It asks for no permissions until after your first save.",
+					"The time on a chit is set when you save and never changes.",
+					"Voice notes are never transcribed.",
+					"It's dark because most journaling happens at night. Thin rules and one red accent make it feel like paper.",
+					"Hindi and English share one baseline. I wrote the Hindi and Marathi copy myself.",
+					"A delete button is never the bright one.",
+				],
+			},
+			{
+				heading: "How it's built",
+				body: [
+					"Flutter, Riverpod and a local SQLite database.",
+					"What you write never leaves the phone. Analytics only accept counts. A test fails if text gets in.",
+					"Over 1,400 unit tests and about 200 written design decisions. With 2,000 chits it opens in under a second.",
+				],
+			},
+			{
+				heading: "Where it is now",
+				body: ["Version 1.4 is in closed testing on Google Play."],
 			},
 		],
 	},
@@ -432,10 +431,9 @@ export type AlbumEntry = {
 };
 
 export const album: AlbumEntry[] = [
-	{ title: "Chitt", kind: "Flutter app", status: "Beta", ink: "plum", blurb: "A private journal for the moments that hit you during the day.", href: "/work/chitt" },
 	{ title: "Coach", kind: "Android app", status: "Beta", ink: "emerald", blurb: "Workouts, runs and Indian food, with an AI coach that reads your recovery.", href: "/work/coach" },
+	{ title: "Chitt", kind: "Flutter app", status: "Beta", ink: "plum", blurb: "A private journal for the moments that hit you during the day.", href: "/work/chitt" },
 	{ title: "My People", kind: "Flutter app", status: "On Google Play", ink: "ink", blurb: "A private journal for the small things about the people in your life.", href: "/work/my-people" },
-	{ title: "Paisa", kind: "Web app", status: "Working build", ink: "saffron", blurb: "Personal finance insights, built with Next.js and Supabase." },
 	{ title: "animated_pill", kind: "Flutter package", status: "Published", ink: "ultra", blurb: "An animated pill widget for Flutter apps, published on pub.dev.", href: "https://pub.dev/packages/animated_pill" },
 	{ title: "SEBI Securities Market Hackathon", kind: "Hackathon", status: "2025", ink: "ultra", blurb: "A Next.js MVP for India's bond market, with fractional bonds, incentives and a game that teaches how bonds work. I was the only front-end architect." },
 	{ title: "Roarathon 3.0", kind: "Hackathon", status: "Runner-up, 2025", ink: "saffron", blurb: "An MVP built in 30 hours that automates IOM processes with n8n workflows, AI agents and Next.js. Runner-up out of 90+ participants." },

@@ -78,4 +78,4 @@ Let’s not rush to offer solution, instead give our attention to others - to fr
     
 *   [10 minutes meditation - Video - YouTube](https://www.youtube.com/watch?v=QHkXvPq2pQE)
     
-*   [Found Myself - Poem - Instagram Post](https://www.instagram.com/p/DCe_S8dtjI3/)
+*   [I Found Myself - Poem](/after-hours/verses/i-found-myself)

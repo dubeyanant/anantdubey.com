@@ -14,7 +14,7 @@ export function Selvedge({ tone = "sheet" }: { tone?: "sheet" | "paper" }) {
 	const onSheet = tone === "sheet";
 	return (
 		<div
-			className={`flex flex-wrap items-center justify-between gap-x-8 gap-y-3 catalogue sm:text-xs ${
+			className={`flex flex-wrap items-center justify-between gap-x-8 gap-y-3 catalogue ${
 				onSheet ? "text-paper" : "text-ink"
 			}`}
 		>
@@ -56,7 +56,11 @@ export async function PostBox() {
 		<footer id="contact" className="bg-post text-paper">
 			<div className="mx-auto max-w-6xl px-5 py-20 text-center sm:px-10 sm:py-28">
 				<div className="mx-auto mb-10 h-4 w-48 rounded-full bg-ink" aria-hidden="true" />
-				<h2 className="font-display text-[clamp(3.5rem,9vw,7rem)] leading-[0.85] font-black uppercase">Post a letter</h2>
+				<h2 className="font-display text-[clamp(3.5rem,9vw,7rem)] leading-[0.85] font-black uppercase">
+					<a href={`mailto:${site.email}`} className="text-paper no-underline decoration-4 underline-offset-8 hover:underline">
+						Let&rsquo;s talk
+					</a>
+				</h2>
 				<p className="mx-auto mt-6 max-w-[40ch] text-lg leading-relaxed">
 					Working on something in mobile or AI? Send me an email.
 				</p>
@@ -71,7 +75,6 @@ export async function PostBox() {
 					{[
 						["LinkedIn", site.social.linkedin],
 						["GitHub", site.social.github],
-						["X", site.social.x],
 						["Google Play", site.social.playStore],
 					].map(([label, href]) => (
 						<li key={label}>

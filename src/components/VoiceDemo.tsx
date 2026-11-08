@@ -372,7 +372,7 @@ export function VoiceDemo() {
 							)}
 						</div>
 						{turn?.events.length ? (
-							<ol className="mt-3 space-y-1.5 font-mono text-[12.5px] leading-snug">
+							<ol className="mt-3 space-y-1.5 font-mono text-sm leading-snug">
 								{turn.events.map((e, i) => (
 									<li
 										key={`${i}-${e.name}`}
@@ -388,7 +388,7 @@ export function VoiceDemo() {
 											<>
 												<span className={e.isError ? "text-post" : "text-ink-soft"}>← {describe(e.result)}</span>
 												{Array.isArray((e.result as any)?.items) && (
-													<ul className="mt-1 mb-2 space-y-1 border-l-2 border-rule pl-3 font-sans text-[13px]">
+													<ul className="mt-1 mb-2 space-y-1 border-l-2 border-rule pl-3 font-sans text-sm">
 														{(e.result as any).items.slice(0, 4).map((n: any) => (
 															<li key={n.link ?? n.title}>
 																<a href={n.link} target="_blank" rel="noopener noreferrer nofollow" className="text-ink no-underline hover:underline">

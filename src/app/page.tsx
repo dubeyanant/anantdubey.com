@@ -8,7 +8,7 @@ import { TransitionLink } from "@/components/Transition";
 import { album, caseStudies, experience, sheet, site, skills } from "@/data/site";
 import { formatDate, list } from "@/lib/content";
 
-const ALBUM_FORMATS = ["lg:col-span-2 lg:row-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-3", "lg:col-span-3"];
+const ALBUM_FORMATS = ["lg:col-span-2 lg:row-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-4", "lg:col-span-3", "lg:col-span-3"];
 
 /** A stamp that opens a case study floods the screen with that study's ink on the way there. */
 function coverFor(href: string) {
@@ -25,10 +25,10 @@ export default function Home() {
 	const ctas = (
 		<>
 			<a
-				href="#contact"
+				href={`mailto:${site.email}`}
 				className="inline-flex items-center gap-2.5 bg-ink px-6 py-4 font-bold text-paper no-underline transition-colors hover:bg-paper hover:text-ink"
 			>
-				Post a letter
+				Email me
 				<ArrowRight className="size-5" aria-hidden="true" />
 			</a>
 			<a
@@ -136,7 +136,7 @@ export default function Home() {
 					</h2>
 						<ul className="mt-12 grid grid-flow-dense gap-7 sm:grid-cols-2 lg:grid-cols-6">
 							{album.map((a, i) => {
-								// Formats vary like a real issue: a tall lead, four singles, two hackathon halves.
+								// Formats vary like a real issue: a tall lead, two singles, a long strip, two hackathon halves.
 								const format = ALBUM_FORMATS[i] ?? "lg:col-span-2";
 								const face = (
 									<div className={`flex h-full flex-col gap-3 border-2 border-current p-4 ${inkClass[a.ink]}`}>

@@ -67,7 +67,7 @@ export function StampFace({ stamp, size = "single", hole }: { stamp: SheetStamp;
 				{stamp.vignette === "voice" && <VoiceVignette />}
 				<div className={hero ? "flex items-end justify-between gap-6" : ""}>
 					<Denomination value={stamp.denomination} size={size} />
-					<p className={`font-bold ${hero ? "max-w-[22ch] text-right text-sm leading-snug" : "mt-2 text-[13px] leading-snug"}`}>
+					<p className={`font-bold ${hero ? "max-w-[22ch] text-right text-sm leading-snug" : "mt-2 text-sm leading-snug"}`}>
 						{stamp.caption}
 					</p>
 				</div>
