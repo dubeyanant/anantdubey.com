@@ -90,10 +90,10 @@ export const sheet: SheetStamp[] = [
 		slug: "beta",
 		href: "/work/coach",
 		ink: "emerald",
-		issue: "Play Store · Beta",
+		issue: "Play Store",
 		year: "2026",
 		denomination: "Coach + Chitt",
-		caption: "Two more of my apps, in beta on Google Play",
+		caption: "Two more of my apps on Google Play. Chitt is still in beta.",
 	},
 ];
 
@@ -225,14 +225,14 @@ export const caseStudies: CaseStudy[] = [
 		slug: "coach",
 		title: "Coach",
 		ink: "emerald",
-		denomination: "Beta",
+		denomination: "Live",
 		year: "2026",
 		role: "Designed and built solo · Native Android",
 		stack: ["Kotlin", "Jetpack Compose", "Supabase", "Health Connect", "Claude", "RevenueCat"],
-		summary: "Workouts, runs and Indian food in one Android app, with an AI coach that reads your recovery.",
+		summary: "Workouts, runs, rides and Indian food in one Android app, with an AI coach that reads your recovery.",
 		links: [
 			{ label: "About Coach", href: "/coach" },
-			{ label: "Join the beta", href: "/coach#beta" },
+			{ label: "Get it on Google Play", href: "https://play.google.com/store/apps/details?id=com.infiniteants.coach" },
 		],
 		shots: [
 			{ src: "/work/coach/today.webp", alt: "Coach's today screen: recovery score, steps and water in one place.", width: 540, height: 960 },
@@ -289,7 +289,7 @@ export const caseStudies: CaseStudy[] = [
 			},
 			{
 				heading: "Where it is now",
-				body: ["In closed testing on Google Play. Anyone with an Android phone can join the beta."],
+				body: ["Out on Google Play for anyone with an Android phone."],
 			},
 		],
 	},
@@ -431,7 +431,7 @@ export type AlbumEntry = {
 };
 
 export const album: AlbumEntry[] = [
-	{ title: "Coach", kind: "Android app", status: "Beta", ink: "emerald", blurb: "Workouts, runs and Indian food, with an AI coach that reads your recovery.", href: "/work/coach" },
+	{ title: "Coach", kind: "Android app", status: "On Google Play", ink: "emerald", blurb: "Workouts, runs and Indian food, with an AI coach that reads your recovery.", href: "/work/coach" },
 	{ title: "Chitt", kind: "Flutter app", status: "Beta", ink: "plum", blurb: "A private journal for the moments that hit you during the day.", href: "/work/chitt" },
 	{ title: "My People", kind: "Flutter app", status: "On Google Play", ink: "ink", blurb: "A private journal for the small things about the people in your life.", href: "/work/my-people" },
 	{ title: "animated_pill", kind: "Flutter package", status: "Published", ink: "ultra", blurb: "An animated pill widget for Flutter apps, published on pub.dev.", href: "https://pub.dev/packages/animated_pill" },
