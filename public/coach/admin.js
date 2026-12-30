@@ -229,6 +229,7 @@
   }
 
   const FIELDS = [
+    ["coach_hidden", "Hide coach", "bool", "For when the AI is down. Hides the Coach tab, food by words or photo, meal ideas and Coach Pro's plans."],
     ["pro_enforced", "Paywall on", "bool", "Off, everyone has Pro. Turning it on gives every trial 14 days from now first."],
     ["beta", "Beta", "bool", "On, each new account gets the beta's days of Pro at sign-in. Turn it off at the production launch."],
     ["beta_days", "Beta's days of Pro", "int"],
@@ -255,6 +256,7 @@
       if (v !== c[k]) change[k] = v;
     }
     if (!Object.keys(change).length) { $("config-note").textContent = "Nothing changed."; return; }
+    if (change.coach_hidden === true && !confirm("Hide the coach from everyone? Each phone follows the next time Coach is opened.")) return;
     if (change.pro_enforced === true && !confirm("Turn the paywall on? Free users lose Pro features past one use a month.")) return;
     try {
       await call({ action: "set_config", change });
@@ -265,8 +267,27 @@
     }
   }
 
+  // Why Coach's Anthropic key last failed (coach_outage, written by coach-llm).
+  const OUTAGE = {
+    missing: "The server has no Anthropic key.",
+    refused: "Anthropic refused the key.",
+    billing: "Anthropic reports a billing problem.",
+    own_limit: "You reached your spend limit at Anthropic.",
+    tier_cap: "You reached Anthropic's monthly cap for your tier.",
+  };
+
+  function renderCoach(d) {
+    const o = d.outage;
+    const recent = o && Date.now() - new Date(o.failed_at) < 86_400_000;
+    const lines = [];
+    if (d.config?.coach_hidden) lines.push("The coach is hidden from everyone. Turn Hide coach off in Switches once it works again.");
+    if (recent) lines.push(`${OUTAGE[o.reason] || "The coach's key failed."} It last failed ${new Date(o.failed_at).toLocaleString("en-GB")}.`);
+    $("coach-status").textContent = lines.join(" ");
+  }
+
   function render(d) {
     data = d;
+    renderCoach(d);
     $("generated").textContent = `As of ${new Date(d.generatedAt).toLocaleString("en-GB")}.`;
     renderMoney(d);
     renderSpend(d);
